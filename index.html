@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yifan Ruan</title>
+  <meta name="author" content="Yifan Ruan">
+  <meta name="description" content="Personal website of Yifan Ruan, PhD student working on reinforcement learning and robot learning.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🤖</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <!-- Set the theme before first paint to avoid a flash of the wrong colors. -->
+  <script>
+    (function () {
+      var t = localStorage.getItem("theme");
+      if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <div class="container nav-inner">
+        <a class="nav-brand" href="#top">Yifan Ruan</a>
+        <ul class="nav-links">
+          <li><a href="#about" class="active">about</a></li>
+          <li><a href="#publications">publications</a></li>
+          <li><a href="cv.pdf" target="_blank" rel="noopener">cv</a></li>
+          <li>
+            <button id="theme-toggle" title="Toggle dark mode" aria-label="Toggle dark mode">
+              <i class="fa-solid fa-moon icon-moon"></i>
+              <i class="fa-solid fa-sun icon-sun"></i>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </nav>
+    <div id="progress"><span></span></div>
+  </header>
+
+  <main class="container" id="top">
+    <section id="about">
+      <header class="post-header">
+        <h1 class="post-title"><b>Yifan</b> Ruan</h1>
+        <p class="desc">Ph.D. Student, University of Toronto &middot; Research Intern, Amazon FAR</p>
+      </header>
+
+      <div class="profile">
+        <img src="assets/img/profile.jpg" alt="Yifan Ruan" class="profile-img">
+        <div class="more-info">
+          <p>yifan [at] cs.toronto.edu</p>
+        </div>
+        <div class="social">
+          <a href="mailto:%79%69%66%61%6E@%63%73.%74%6F%72%6F%6E%74%6F.%65%64%75" title="Email"><i class="fa-solid fa-envelope"></i></a>
+          <a href="https://scholar.google.com/citations?user=neNGuakAAAAJ" title="Google Scholar" target="_blank" rel="noopener"><i class="ai ai-google-scholar"></i></a>
+          <a href="https://github.com/yifanr" title="GitHub" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i></a>
+          <a href="https://www.linkedin.com/in/yifan-ruan-4024891b0/" title="LinkedIn" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin"></i></a>
+          <a href="https://x.com/EefonRon" title="X / Twitter" target="_blank" rel="noopener"><i class="fa-brands fa-x-twitter"></i></a>
+        </div>
+      </div>
+
+      <div class="bio">
+        <p>
+          I am a fourth-year Ph.D. student in Computer Science at the University of Toronto, co-advised by
+          <a href="https://www.gilitschenski.org/igor/" target="_blank" rel="noopener">Igor Gilitschenski</a> and
+          <a href="https://leaf-lab-utoronto.github.io/author/nicholas-rhinehart/" target="_blank" rel="noopener">Nicholas Rhinehart</a>
+          as part of the <a href="https://tisl.cs.utoronto.ca/" target="_blank" rel="noopener">TISL</a> and
+          <a href="https://leaf.utias.utoronto.ca/" target="_blank" rel="noopener">LEAF</a> labs.
+          I am currently a research intern at Amazon Frontier AI &amp; Robotics (FAR), working on dexterous
+          manipulation from human demonstrations with
+          <a href="https://homangab.github.io/" target="_blank" rel="noopener">Homanga Bharadhwaj</a> and
+          <a href="https://fhogan.github.io/" target="_blank" rel="noopener">Francois Hogan</a>.
+        </p>
+        <p>
+          Before that, I received my B.Sc. in Computer Science and Mathematics from Brown University, where I
+          worked with <a href="https://dritchie.github.io/" target="_blank" rel="noopener">Daniel Ritchie</a> and
+          <a href="https://cs.brown.edu/people/gdk/" target="_blank" rel="noopener">George Konidaris</a>.
+        </p>
+        <p>
+          My research is on reinforcement learning and robot learning. I study how to adapt and improve
+          expressive pretrained policies, from flow-matching and diffusion policies to large
+          vision-language-action models, using value functions and feedback. I am especially interested
+          in steering these policies at test time without changing their weights, and in understanding
+          when steering, finetuning, or RL is the right tool for the data at hand.
+        </p>
+        <p>
+          See my <a href="#publications">publications</a> and <a href="cv.pdf" target="_blank" rel="noopener">CV</a> for more details.
+        </p>
+      </div>
+    </section>
+
+    <!-- Optional news section: uncomment to use.
+    <section id="news">
+      <h2>news</h2>
+      <table class="news">
+        <tr><th>Dec 2026</th><td>Something happened.</td></tr>
+      </table>
+    </section>
+    -->
+
+    <section id="publications">
+      <h2>publications</h2>
+      <p class="pub-note">* equal contribution</p>
+
+      <ol class="bibliography">
+        <!--
+          One <li> per paper. Copy this block to add more.
+          Left column: either a preview image
+              <img class="preview" src="assets/img/pubs/name.png" alt="">
+            or a venue badge
+              <span class="badge">ICLR</span>  (add class "badge award" for Oral/Award tags)
+        -->
+        <li>
+          <div class="pub-row">
+            <div class="pub-left">
+              <span class="badge">CoRL</span>
+              <span class="badge workshop">Workshop</span>
+              <span class="badge award">Oral</span>
+            </div>
+            <div class="pub-body">
+              <div class="title">Post-Training, Finetuning, and Steering: A Field Guide for Curating Training Data</div>
+              <div class="author">Maria Attarian*, <b><u>Yifan Ruan</u></b>*, Claas Voelcker*, Chenyang Cao, Amy Zhang, Peter Stone, Nicholas Rhinehart, and Igor Gilitschenski</div>
+              <div class="periodical"><em>In R2RL Workshop @ CoRL</em>, 2026</div>
+              <div class="periodical note">Oral Presentation</div>
+              <div class="links">
+                <a class="btn" href="https://arxiv.org/abs/2610.19143" target="_blank" rel="noopener">Paper</a>
+                <button class="btn" data-toggle="abs">Abs</button>
+                <button class="btn" data-toggle="bib">Bib</button>
+              </div>
+              <div class="abstract hidden">
+                <p>
+                  While Vision-Language-Action models have enabled impressive cross-task transfer in zero-shot settings,
+                  adaptation methods are often necessary to achieve consistent performance on novel tasks. However, even
+                  though a wealth of methods for adaptation have been proposed, it is unclear how to choose the best method
+                  based on available trajectories. We close this gap by studying the impact of the adaptation method under a
+                  variety of common data scenarios: on- and off-policy data, offline vs online adaptation, and whether the data
+                  contains optimal or suboptimal trajectories. Our evaluation spans simulated tasks in the LIBERO suite and real
+                  tasks on a Franka platform. In the offline data regime, critic-based steering approaches outperform supervised
+                  finetuning when failure data is available. However, offline RL techniques for training critic functions fail to
+                  outperform simpler Monte-Carlo-based approaches. Finally, in the online setting, critic-based steering is
+                  significantly more sample efficient compared to policy-gradient-based finetuning methods, but has a lower
+                  performance ceiling than full finetuning.
+                </p>
+              </div>
+              <div class="bibtex hidden"><pre>@article{attarian2026fieldguide,
+  title   = {Post-Training, Finetuning, and Steering: A Field Guide for Curating Training Data},
+  author  = {Attarian, Maria and Ruan, Yifan and Voelcker, Claas and Cao, Chenyang and Zhang, Amy and Stone, Peter and Rhinehart, Nicholas and Gilitschenski, Igor},
+  journal = {arXiv preprint arXiv:2610.19143},
+  year    = {2026}
+}</pre></div>
+            </div>
+          </div>
+        </li>
+
+        <li>
+          <div class="pub-row">
+            <div class="pub-left">
+              <span class="badge">arXiv</span>
+            </div>
+            <div class="pub-body">
+              <div class="title">QPILOTS: Efficient Test-Time Q-Steering for Flow Policies</div>
+              <div class="author"><b><u>Yifan Ruan</u></b>, Chenyang Cao, Andreas Burger, Ali Pesaranghader, Kaveh Kamali, Jaehong Kim, Nandita Vijaykumar, Alan Aspuru-Guzik, Igor Gilitschenski, and Nicholas Rhinehart</div>
+              <div class="periodical"><em>arXiv preprint</em>, 2026</div>
+              <div class="links">
+                <a class="btn" href="https://arxiv.org/abs/2606.14801" target="_blank" rel="noopener">Paper</a>
+                <a class="btn" href="https://github.com/yifanr/QPILOTS" target="_blank" rel="noopener">Code</a>
+                <button class="btn" data-toggle="abs">Abs</button>
+                <button class="btn" data-toggle="bib">Bib</button>
+              </div>
+              <div class="abstract hidden">
+                <p>
+                  Flow-matching and diffusion policies are expressive action generators, but optimizing them with
+                  temporal-difference reinforcement learning (RL) remains difficult. Effective policy extraction requires
+                  exploiting the critic's action gradient, yet directly backpropagating this signal through a multi-step
+                  denoising process can be numerically unstable. Existing methods work around this either by discarding
+                  gradient information, distilling the policy into a simpler one-step actor, or repeatedly fine-tuning the
+                  denoising policy as the critic improves. We propose QPILOTS, a method that leaves the original policy
+                  unmodified and steers the denoising process at inference time. At each denoising step, instead of evaluating
+                  the critic on the noisy intermediate action where critic predictions are unreliable, we first project that
+                  intermediate state to an estimate of the final clean action and compute the critic gradient there. We
+                  introduce two variants: QPILOTS-U uses a fast single-point approximation, while QPILOTS-M draws differentiable
+                  posterior samples via a learned auxiliary network. On a standard offline-to-online RL benchmark, QPILOTS
+                  achieves the best aggregate performance, reaching an average success rate of 90% across 50 tasks. We also apply
+                  QPILOTS to steer a large, frozen, pretrained Vision-Language Action (VLA) foundation model, outperforming or
+                  matching prior inference-time approaches across six manipulation tasks in simulation.
+                </p>
+              </div>
+              <div class="bibtex hidden"><pre>@article{ruan2026qpilots,
+  title   = {{QPILOTS}: Efficient Test-Time Q-Steering for Flow Policies},
+  author  = {Ruan, Yifan and Cao, Chenyang and Burger, Andreas and Pesaranghader, Ali and Kamali, Kaveh and Kim, Jaehong and Vijaykumar, Nandita and Aspuru-Guzik, Alan and Gilitschenski, Igor and Rhinehart, Nicholas},
+  journal = {arXiv preprint arXiv:2606.14801},
+  year    = {2026}
+}</pre></div>
+            </div>
+          </div>
+        </li>
+
+        <li>
+          <div class="pub-row">
+            <div class="pub-left">
+              <span class="badge">arXiv</span>
+            </div>
+            <div class="pub-body">
+              <div class="title">Update-Free On-Policy Steering via Verifiers</div>
+              <div class="author">Maria Attarian, Ian Vyse, Jasper Gerigk, Evgenii Opryshko, <b><u>Yifan Ruan</u></b>, Anas Almasri, Sumeet Singh, Yilun Du, Igor Gilitschenski, and Claas Voelcker</div>
+              <div class="periodical"><em>arXiv preprint</em>, 2026</div>
+              <div class="links">
+                <a class="btn" href="https://arxiv.org/abs/2603.10282" target="_blank" rel="noopener">Paper</a>
+                <button class="btn" data-toggle="abs">Abs</button>
+                <button class="btn" data-toggle="bib">Bib</button>
+              </div>
+              <div class="abstract hidden">
+                <p>
+                  In recent years, Behavior Cloning (BC) has become one of the most prevalent methods for learning manipulation
+                  from human demonstrations. Despite their successes, BC policies are often brittle and struggle with precise
+                  manipulation. To overcome these issues, we propose UF-OPS, an Update-Free On-Policy Steering method that enables
+                  the robot to predict the success likelihood of its actions and adapt its strategy at execution time. We
+                  accomplish this by training verifier functions using policy rollout data obtained during an initial evaluation
+                  of the policy. These verifiers are subsequently used to steer the base policy toward actions with a higher
+                  likelihood of success. Our method improves the performance of black-box diffusion policies, without changing
+                  the base parameters, making it lightweight and flexible. We present results from both simulation and
+                  real-world data and achieve an average 49% improvement in success rate over the base policy across 5 real tasks.
+                </p>
+              </div>
+              <div class="bibtex hidden"><pre>@article{attarian2026ufops,
+  title   = {Update-Free On-Policy Steering via Verifiers},
+  author  = {Attarian, Maria and Vyse, Ian and Gerigk, Jasper and Opryshko, Evgenii and Ruan, Yifan and Almasri, Anas and Singh, Sumeet and Du, Yilun and Gilitschenski, Igor and Voelcker, Claas},
+  journal = {arXiv preprint arXiv:2603.10282},
+  year    = {2026}
+}</pre></div>
+            </div>
+          </div>
+        </li>
+
+        <li>
+          <div class="pub-row">
+            <div class="pub-left">
+              <span class="badge">SIGGRAPH</span>
+            </div>
+            <div class="pub-body">
+              <div class="title">Unsupervised Kinematic Motion Detection for Part-segmented 3D Shape Collections</div>
+              <div class="author">Xianghao Xu, <b><u>Yifan Ruan</u></b>, Srinath Sridhar, and Daniel Ritchie</div>
+              <div class="periodical"><em>In ACM SIGGRAPH Conference Proceedings</em>, 2022</div>
+              <div class="links">
+                <a class="btn" href="https://arxiv.org/abs/2206.08497" target="_blank" rel="noopener">Paper</a>
+                <button class="btn" data-toggle="abs">Abs</button>
+                <button class="btn" data-toggle="bib">Bib</button>
+              </div>
+              <div class="abstract hidden">
+                <p>
+                  3D models of manufactured objects are important for populating virtual worlds and for synthetic data generation
+                  for vision and robotics. To be most useful, such objects should be articulated: their parts should move when
+                  interacted with. While articulated object datasets exist, creating them is labor-intensive. Learning-based
+                  prediction of part motions can help, but all existing methods require annotated training data. In this paper,
+                  we present an unsupervised approach for discovering articulated motions in a part-segmented 3D shape collection.
+                  Our approach is based on a concept we call category closure: any valid articulation of an object's parts should
+                  keep the object in the same semantic category (e.g. a chair stays a chair). We operationalize this concept with
+                  an algorithm that optimizes a shape's part motion parameters such that it can transform into other shapes in the
+                  collection. We evaluate our approach by using it to re-discover part motions from the PartNet-Mobility dataset.
+                  For almost all shape categories, our method's predicted motion parameters have low error with respect to ground
+                  truth annotations, outperforming two supervised motion prediction methods.
+                </p>
+              </div>
+              <div class="bibtex hidden"><pre>@inproceedings{xu2022unsupervised,
+  title     = {Unsupervised Kinematic Motion Detection for Part-segmented 3D Shape Collections},
+  author    = {Xu, Xianghao and Ruan, Yifan and Sridhar, Srinath and Ritchie, Daniel},
+  booktitle = {ACM SIGGRAPH 2022 Conference Proceedings},
+  pages     = {1--9},
+  year      = {2022}
+}</pre></div>
+            </div>
+          </div>
+        </li>
+
+        <!-- Example of a published paper with an award tag and BibTeX (delete or reuse):
+        <li>
+          <div class="pub-row">
+            <div class="pub-left">
+              <span class="badge">NeurIPS</span>
+              <span class="badge award">Spotlight</span>
+            </div>
+            <div class="pub-body">
+              <div class="title">Paper Title</div>
+              <div class="author">First Author*, <b><u>Yifan Ruan</u></b>*, and Last Author</div>
+              <div class="periodical"><em>In Advances in Neural Information Processing Systems (NeurIPS)</em>, 2026</div>
+              <div class="periodical note">Spotlight Presentation</div>
+              <div class="links">
+                <a class="btn" href="https://arxiv.org/abs/XXXX.XXXXX" target="_blank" rel="noopener">Paper</a>
+                <a class="btn" href="https://github.com/..." target="_blank" rel="noopener">Code</a>
+                <a class="btn" href="https://..." target="_blank" rel="noopener">Website</a>
+                <button class="btn" data-toggle="bib">Bib</button>
+              </div>
+              <div class="bibtex hidden"><pre>@inproceedings{key2026,
+  title     = {Paper Title},
+  author    = {Author, First and Ruan, Yifan and Author, Last},
+  booktitle = {NeurIPS},
+  year      = {2026}
+}</pre></div>
+            </div>
+          </div>
+        </li>
+        -->
+      </ol>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      &copy; <span id="year">2026</span> Yifan Ruan. Last updated: December 2026.
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
