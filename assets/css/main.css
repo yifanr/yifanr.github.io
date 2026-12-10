@@ -133,6 +133,11 @@ main.container { padding-top: 2.5rem; padding-bottom: 4rem; }
   margin: 0;
 }
 .post-title b { font-weight: 700; }
+.native-name {
+  font-family: "Roboto", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  font-weight: 300;
+  white-space: nowrap;
+}
 .desc {
   margin: 0.35rem 0 0;
   color: var(--text-muted);
