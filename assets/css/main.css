@@ -199,55 +199,40 @@ table.news th {
 table.news td { padding: 0.25rem 0; }
 
 /* ---------- Publications ---------- */
-.pub-note { color: var(--text-muted); font-size: 0.85rem; margin: -0.5rem 0 0.5rem; }
+.pub-note { color: var(--text-muted); font-size: 0.85rem; margin: -0.5rem 0 1rem; }
 
 ol.bibliography { list-style: none; padding: 0; margin: 0; }
-ol.bibliography li { padding: 1.1rem 0; border-bottom: 1px solid var(--border); }
-ol.bibliography li:last-child { border-bottom: 0; }
+ol.bibliography li { margin-bottom: 1.5rem; }
 
-.pub-row { display: flex; gap: 1.25rem; }
-.pub-left {
-  flex: 0 0 17%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.3rem;
-}
+.pub-row { display: flex; gap: 1.75rem; }
+.pub-left { flex: 0 0 18%; }
 .pub-body { flex: 1; min-width: 0; }
 
-.badge {
-  display: inline-block;
-  width: 100%;
-  max-width: 96px;
-  padding: 0.3rem 0.4rem;
-  background: var(--accent);
-  color: #fff;
-  font-size: 0.78rem;
-  font-weight: 700;
-  text-align: center;
-  border-radius: 2px;
-}
-[data-theme="dark"] .badge { color: #111; }
-.badge.award { background: #c0392b; color: #fff; }
-.badge.workshop { background: #6c757d; color: #fff; }
 .preview {
+  display: block;
   width: 100%;
+  height: auto;
   border-radius: 4px;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+  background: #fff;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.16), 0 2px 10px rgba(0, 0, 0, 0.12);
+  cursor: zoom-in;
 }
 
-.pub-body .title { font-weight: 500; font-size: 1.02rem; margin-bottom: 0.15rem; }
-.pub-body .author { font-size: 0.95rem; }
-.pub-body .author b, .pub-body .author u { font-weight: 500; }
-.pub-body .periodical { font-size: 0.95rem; color: var(--text-muted); }
-.pub-body .note { color: #c0392b; font-weight: 500; }
+.pub-body .title { font-weight: 500; margin-bottom: 0.1rem; }
+.pub-body .author > em { font-style: normal; border-bottom: 1px solid; }
+.pub-body .more-authors {
+  color: var(--text-muted);
+  border-bottom: 1px dashed var(--text-muted);
+  cursor: pointer;
+}
+.pub-body .more-authors:hover { color: var(--text); border-bottom-color: var(--text); }
 
 .links { margin-top: 0.5rem; display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .btn {
   display: inline-block;
-  padding: 0.1rem 0.75rem;
+  padding: 0.2rem 1rem;
   border: 1px solid var(--text);
-  border-radius: 3px;
+  border-radius: 2px;
   background: transparent;
   color: var(--text);
   font: inherit;
@@ -255,22 +240,53 @@ ol.bibliography li:last-child { border-bottom: 0; }
   font-weight: 400;
   text-transform: uppercase;
   letter-spacing: 0.03em;
-  cursor: pointer;
   transition: color 0.15s, border-color 0.15s;
 }
+button.btn { cursor: pointer; }
 .btn:hover, .btn.open { color: var(--accent); border-color: var(--accent); text-decoration: none; }
 
-.abstract, .bibtex { margin-top: 0.75rem; font-size: 0.92rem; }
-.abstract p { margin: 0; text-align: justify; }
+/* Abs / Bib panels (al-folio style) */
+.abstract, .bibtex { margin-top: 0.75rem; font-size: 0.875rem; }
+.abstract {
+  border: 1px dashed var(--text);
+  border-radius: 2px;
+}
+.abstract p { margin: 10px; line-height: 1.4em; text-align: justify; }
 .bibtex pre {
   margin: 0;
-  padding: 0.75rem 1rem;
+  padding: 10px;
   background: var(--code-bg);
-  border-radius: 4px;
+  border-radius: 2px;
   overflow-x: auto;
   font-size: 0.8rem;
+  line-height: 1.4em;
 }
 .hidden { display: none; }
+
+/* Click-to-zoom overlay for preview images */
+.zoom-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4vh 4vw;
+  background: rgba(0, 0, 0, 0);
+  cursor: zoom-out;
+  transition: background 0.2s;
+}
+.zoom-overlay.open { background: rgba(0, 0, 0, 0.75); }
+.zoom-overlay img {
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 4px;
+  background: #fff;
+  transform: scale(0.9);
+  opacity: 0;
+  transition: transform 0.2s, opacity 0.2s;
+}
+.zoom-overlay.open img { transform: scale(1); opacity: 1; }
 
 /* ---------- Footer ---------- */
 footer {
@@ -286,8 +302,7 @@ footer {
   .profile { float: none; width: 60%; margin: 0 auto 1.5rem; }
   .nav-brand { display: none; }
   .nav-inner { justify-content: flex-end; }
-  .pub-row { flex-direction: column; gap: 0.5rem; }
-  .pub-left { flex-direction: row; justify-content: flex-start; }
-  .badge { width: auto; }
+  .pub-row { flex-direction: column; gap: 0.6rem; }
+  .pub-left { flex: none; }
   .preview { max-width: 240px; }
 }

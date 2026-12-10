@@ -1,4 +1,4 @@
-// Dark-mode toggle, scroll progress bar, nav highlighting, and Abs/Bib toggles.
+// Dark-mode toggle, scroll progress bar, nav highlighting, Abs/Bib toggles, author expansion, and image zoom.
 (function () {
   var root = document.documentElement;
 
@@ -34,22 +34,62 @@
   window.addEventListener("resize", onScroll);
   onScroll();
 
+  // Abs / Bib buttons: toggle the matching panel; opening one closes the other.
   document.querySelectorAll("button[data-toggle]").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      var kind = btn.getAttribute("data-toggle") === "abs" ? ".abstract" : ".bibtex";
       var body = btn.closest(".pub-body");
-      var target = body.querySelector(kind);
-      var other = body.querySelector(kind === ".abstract" ? ".bibtex" : ".abstract");
-      var opening = target.classList.contains("hidden");
-      target.classList.toggle("hidden", !opening);
-      btn.classList.toggle("open", opening);
-      if (other && opening) {
-        other.classList.add("hidden");
-        var otherBtn = body.querySelector('button[data-toggle="' + (kind === ".abstract" ? "bib" : "abs") + '"]');
-        if (otherBtn) otherBtn.classList.remove("open");
-      }
+      var kinds = { abs: ".abstract", bib: ".bibtex" };
+      var mine = btn.getAttribute("data-toggle");
+      var opening = body.querySelector(kinds[mine]).classList.contains("hidden");
+      Object.keys(kinds).forEach(function (k) {
+        var panel = body.querySelector(kinds[k]);
+        var b = body.querySelector('button[data-toggle="' + k + '"]');
+        var show = opening && k === mine;
+        if (panel) panel.classList.toggle("hidden", !show);
+        if (b) b.classList.toggle("open", show);
+      });
     });
   });
+
+  // "N more authors": click to type out the hidden authors, click again to collapse.
+  document.querySelectorAll(".more-authors").forEach(function (el) {
+    var collapsed = el.textContent;
+    var full = el.getAttribute("data-authors");
+    var timer = null;
+    el.title = "click to view " + collapsed;
+    el.addEventListener("click", function () {
+      var target = el.textContent === collapsed ? full : collapsed;
+      el.title = target === full ? "" : "click to view " + collapsed;
+      clearInterval(timer);
+      var i = 0;
+      timer = setInterval(function () {
+        el.textContent = target.substring(0, ++i);
+        if (i >= target.length) clearInterval(timer);
+      }, 10);
+    });
+  });
+
+  // Click a preview image to view it enlarged; click anywhere or press Esc to close.
+  function closeZoom() {
+    var overlay = document.querySelector(".zoom-overlay");
+    if (!overlay) return;
+    overlay.classList.remove("open");
+    setTimeout(function () { overlay.remove(); }, 200);
+  }
+  document.querySelectorAll("img[data-zoomable]").forEach(function (img) {
+    img.addEventListener("click", function () {
+      var overlay = document.createElement("div");
+      overlay.className = "zoom-overlay";
+      var big = document.createElement("img");
+      big.src = img.currentSrc || img.src;
+      big.alt = img.alt;
+      overlay.appendChild(big);
+      overlay.addEventListener("click", closeZoom);
+      document.body.appendChild(overlay);
+      requestAnimationFrame(function () { overlay.classList.add("open"); });
+    });
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeZoom(); });
 
   document.getElementById("year").textContent = new Date().getFullYear();
 })();
